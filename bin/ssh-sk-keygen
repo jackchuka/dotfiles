@@ -1,0 +1,4 @@
+#!/bin/sh
+# git signs via gpg.ssh.program; ssh-keygen reaches Secure Enclave keys only through
+# SSH_SK_PROVIDER, which GUI apps launched outside a shell never inherit.
+SSH_SK_PROVIDER=/usr/lib/ssh-keychain.dylib exec /usr/bin/ssh-keygen "$@"

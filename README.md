@@ -77,6 +77,7 @@ Installs brew itself and packages specified in `Brewfile`
 Writes `~/.ssh/config` (post-quantum key exchange first, `StrictHostKeyChecking accept-new`, then `Include`s the synced config) and,
 if missing, creates a non-exportable Secure Enclave key `~/.ssh/id_github` used for GitHub authentication and commit signing.
 Register it on GitHub as both an authentication and a signing key (the script prints the `gh ssh-key add` commands).
+Also links `bin/ssh-sk-keygen` -> `$HOME/.local/bin/ssh-sk-keygen`, the `gpg.ssh.program` that lets git sign with that key from any app.
 
 #### directories
 

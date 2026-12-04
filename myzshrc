@@ -212,8 +212,6 @@ if has op; then
 fi
 
 export GPG_TTY=$(tty)
-# Secure Enclave SSH keys (ssh-keygen -Y sign for git commit signing)
-export SSH_SK_PROVIDER=/usr/lib/ssh-keychain.dylib
 
 # source local rc
 if [ -f $DROPBOX_PATH/myzshrc_local ]; then

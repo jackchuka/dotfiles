@@ -48,5 +48,7 @@ if [ ! -f "$key" ]; then
 	echo "    gh ssh-key add $key.pub --type signing --title \"\$(scutil --get LocalHostName) (Secure Enclave)\""
 fi
 
+link_file "$start_dir/bin/ssh-sk-keygen" "$HOME/.local/bin/ssh-sk-keygen"
+
 printf '%s namespaces="git" %s\n' "$(git config --global user.email)" "$(cut -d' ' -f1,2 "$key.pub")" \
 	>"$ssh_dir/allowed_signers"

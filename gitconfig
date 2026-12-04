@@ -31,6 +31,7 @@
 [gpg]
 	format = ssh
 [gpg "ssh"]
+	program = ~/.local/bin/ssh-sk-keygen
 	allowedSignersFile = ~/.ssh/allowed_signers
 [init]
 	defaultBranch = main
