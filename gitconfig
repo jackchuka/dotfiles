@@ -1,7 +1,7 @@
 [user]
 	name=jackchuka
 	email=jack16.m.u@gmail.com
-	signingkey = 6E838AE26BF7BE25
+	signingkey = ~/.ssh/id_github.pub
 [core]
 	editor=vim
 	excludesfile=~/.gitignore_global
@@ -29,7 +29,9 @@
 [commit]
 	gpgsign = true
 [gpg]
-	program = gpg
+	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
 [init]
 	defaultBranch = main
 [merge]

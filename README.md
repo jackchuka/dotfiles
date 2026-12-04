@@ -10,7 +10,7 @@ A super lazy programmer's dotfiles, although it's more like a setup script for t
 
 - Sets `.gitconfig` and `.gitignore_global`
 
-- Creates `~/.ssh/config`
+- Creates `~/.ssh/config` and a Secure Enclave SSH key for GitHub
 
 - Creates directories in `directories`
 
@@ -74,7 +74,9 @@ Installs brew itself and packages specified in `Brewfile`
 
 #### ssh
 
-Creates `~/.ssh/config` (adds an `Include` entry)
+Writes `~/.ssh/config` (post-quantum key exchange first, `StrictHostKeyChecking accept-new`, then `Include`s the synced config) and,
+if missing, creates a non-exportable Secure Enclave key `~/.ssh/id_github` used for GitHub authentication and commit signing.
+Register it on GitHub as both an authentication and a signing key (the script prints the `gh ssh-key add` commands).
 
 #### directories
 
