@@ -11,16 +11,28 @@ chmod 700 "$ssh_dir"
 
 # Entries here come before the Include, so they win over the synced config.
 # KexAlgorithms: macOS /etc/ssh/crypto.conf puts non-post-quantum
-# ecdh-sha2-nistp256 first; prepend the hybrid post-quantum ones.
+# ecdh-sha2-nistp256 first; prepend the hybrid post-quantum ones. ssh refuses
+# to load a config naming an algorithm it doesn't know (OpenSSH < 9.9).
+pq_kex="mlkem768x25519-sha256,sntrup761x25519-sha512"
+kex_line=""
+if [ "$(ssh -Q kex | grep -cxE "${pq_kex//,/|}")" -eq 2 ]; then
+	kex_line="  KexAlgorithms ^$pq_kex"
+else
+	echo "  this ssh lacks $pq_kex; skipping KexAlgorithms"
+fi
+
+# The Host * before Include resets the scope; otherwise the synced config
+# would only be read for github.com.
 cat >"$ssh_config" <<EOC
 Host *
   StrictHostKeyChecking accept-new
-  KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
+$kex_line
 
 Host github.com
   SecurityKeyProvider $sk_provider
   IdentityFile ~/.ssh/id_github
 
+Host *
 Include ~/Dropbox/sync/ssh/conf/*
 EOC
 chmod 600 "$ssh_config"
@@ -50,5 +62,7 @@ fi
 
 link_file "$start_dir/bin/ssh-sk-keygen" "$HOME/.local/bin/ssh-sk-keygen"
 
-printf '%s namespaces="git" %s\n' "$(git config --global user.email)" "$(cut -d' ' -f1,2 "$key.pub")" \
-	>"$ssh_dir/allowed_signers"
+# Append, so keys of other machines already trusted for verification stay.
+signer="$(git config --global user.email) namespaces=\"git\" $(cut -d' ' -f1,2 "$key.pub")"
+touch "$ssh_dir/allowed_signers"
+grep -qxF "$signer" "$ssh_dir/allowed_signers" || printf '%s\n' "$signer" >>"$ssh_dir/allowed_signers"
