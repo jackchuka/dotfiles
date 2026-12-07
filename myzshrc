@@ -211,8 +211,6 @@ if has op; then
 	compdef _op op
 fi
 
-export GPG_TTY=$(tty)
-
 # source local rc
 if [ -f $DROPBOX_PATH/myzshrc_local ]; then
 	source "$DROPBOX_PATH/myzshrc_local"
